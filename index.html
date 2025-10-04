@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gökler Senin - Sen Göklere Aitsin | Pilotluk Rehberi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e8f4f8;
+            background: #0a0e27;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 14, 39, 0.9), rgba(0, 51, 102, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%230a0e27;stop-opacity:1" /><stop offset="100%" style="stop-color:%23003366;stop-opacity:1" /></linearGradient></defs><rect fill="url(%23grad1)" width="1200" height="800"/><circle cx="200" cy="150" r="3" fill="%2300d4ff" opacity="0.6"/><circle cx="400" cy="250" r="2" fill="%2300d4ff" opacity="0.4"/><circle cx="800" cy="180" r="2.5" fill="%2300d4ff" opacity="0.5"/><circle cx="1000" cy="300" r="2" fill="%2300d4ff" opacity="0.6"/><circle cx="600" cy="400" r="3" fill="%2300d4ff" opacity="0.4"/><path d="M 100 400 Q 200 350 300 400" stroke="%231e90ff" stroke-width="1" fill="none" opacity="0.3"/><path d="M 500 200 Q 600 150 700 200" stroke="%231e90ff" stroke-width="1" fill="none" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            text-align: center;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.1), transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4em;
+            background: linear-gradient(135deg, #00d4ff, #1e90ff, #4169e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: slideDown 1s ease-out;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.5em;
+            color: #87ceeb;
+            margin-bottom: 30px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #1e90ff, #4169e1);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(30, 144, 255, 0.4);
+            animation: fadeIn 2s ease-out;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(30, 144, 255, 0.6);
+            background: linear-gradient(135deg, #4169e1, #1e90ff);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+        
+        nav .container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            padding: 0 40px;
+            max-width: 1400px;
+        }
+        
+        nav a {
+            color: #e8f4f8;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 10px;
+            transition: all 0.4s;
+            font-weight: 600;
+            position: relative;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.4), rgba(15, 25, 50, 0.6));
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            overflow: hidden;
+        }
+        
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        nav a:hover::before {
+            left: 100%;
+        }
+        
+        nav a:hover {
+            color: #00d4ff;
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.8), rgba(30, 144, 255, 0.4));
+            border-color: #00d4ff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+        
+        .section {
+            background: linear-gradient(135deg, rgba(15, 25, 50, 0.9), rgba(0, 51, 102, 0.8));
+            padding: 60px 40px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .section-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section h2 {
+            color: #00d4ff;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+        }
+        
+        .section h3 {
+            color: #1e90ff;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.6), rgba(15, 25, 50, 0.8));
+            padding: 30px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+        }
+        
+        .card h4 {
+            font-size: 1.5em;
+            color: #00d4ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .card ul li {
+            padding: 8px 0 8px 25px;
+            position: relative;
+            color: #b8e6f5;
+        }
+        
+        .card ul li::before {
+            content: '✈';
+            position: absolute;
+            left: 0;
+            color: #1e90ff;
+        }
+        
+        .image-section {
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.8), rgba(10, 14, 39, 0.9)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:%23001a33;stop-opacity:1" /><stop offset="100%" style="stop-color:%23003366;stop-opacity:1" /></linearGradient></defs><rect fill="url(%23sky)" width="1200" height="600"/><path d="M 100 300 L 200 280 L 300 320 L 400 300 L 500 340 L 600 320 L 700 360 L 800 340 L 900 380 L 1000 360 L 1100 400" stroke="%231e90ff" stroke-width="2" fill="none" opacity="0.3"/><circle cx="600" cy="100" r="40" fill="%23ffeb3b" opacity="0.8"/><polygon points="600,200 620,250 580,250" fill="%23e8f4f8" opacity="0.9"/><polygon points="600,220 630,250 570,250" fill="%23b8e6f5" opacity="0.7"/><path d="M 300 400 Q 350 380 400 400" stroke="%2387ceeb" stroke-width="1.5" fill="none" opacity="0.4"/><path d="M 700 450 Q 750 430 800 450" stroke="%2387ceeb" stroke-width="1.5" fill="none" opacity="0.4"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 40px;
+            margin: 40px 0;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .cockpit-panel {
+            background: linear-gradient(135deg, #000814, #001d3d);
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 2px solid #00d4ff;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(0, 212, 255, 0.1);
+        }
+        
+        .cockpit-panel h4 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .instrument {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #00d4ff;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .instrument:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #00d4ff, #1e90ff, #4169e1);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            padding: 25px;
+            background: rgba(0, 51, 102, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            background: rgba(0, 51, 102, 0.5);
+            border-color: #00d4ff;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -48px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00d4ff;
+            border: 4px solid #0a0e27;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(30, 144, 255, 0.2), rgba(0, 212, 255, 0.1));
+            border-left: 5px solid #1e90ff;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(30, 144, 255, 0.2);
+        }
+        
+        .highlight-box h4 {
+            color: #00d4ff;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.2), rgba(255, 0, 0, 0.1));
+            border-left: 5px solid #dc3545;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(220, 53, 69, 0.2);
+        }
+        
+        .warning-box h4 {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 30px;
+            color: #b8e6f5;
+        }
+        
+        li {
+            margin: 10px 0;
+        }
+        
+        strong {
+            color: #00d4ff;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #000814, #001d3d);
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-top: 60px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        footer p {
+            color: #87ceeb;
+            margin: 10px 0;
+        }
+        
+        footer strong {
+            color: #00d4ff;
+            font-size: 1.3em;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+        
+        .scroll-indicator::after {
+            content: '▼';
+            color: #00d4ff;
+            font-size: 2em;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            
+            .hero p {
+                font-size: 1.2em;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#hero">🏠 Ana Sayfa</a>
+            <a href="#nasil-pilot-olunur">🛫 Nasıl Pilot Olunur</a>
+            <a href="#egitim-sureci">📚 Eğitim Süreci</a>
+            <a href="#kokpit-panelleri">🎛️ Kokpit Panelleri</a>
+            <a href="#askeri-pilotluk">🎖️ Askeri Pilotluk</a>
+        </div>
+    </nav>
+
+    <div class="hero" id="hero">
+        <div class="hero-content">
+            <h1>✈️ GÖKYÜZÜ SENİN</h1>
+            <p>Sen Gökyüzüne Aitsin - Hayalini Gerçeğe Dönüştür</p>
+            <a href="#nasil-pilot-olunur" class="cta-button">Keşfetmeye Başla</a>
+        </div>
+        <div class="scroll-indicator"></div>
+    </div>
+    
+    <div class="container">
+        <div class="image-section">
+            <h2 style="color: #00d4ff; font-size: 2.5em; margin-bottom: 20px;">Gökyüzü Sınır Değil, Başlangıç</h2>
+            <p style="font-size: 1.3em; color: #87ceeb;">Her uçuş yeni bir macera, her kalkış yeni bir hikaye</p>
+        </div>
+
+        <section id="nasil-pilot-olunur" class="section">
+            <div class="section-content">
+                <h2>🛫 Nasıl Pilot Olunur?</h2>
+                
+                <p style="text-align: center; font-size: 1.2em; color: #87ceeb; margin-bottom: 40px;">Pilot olmak, gökyüzünde özgürce uçma hayalini gerçeğe dönüştürmek isteyen birçok kişinin hedefidir. İşte bu yolculuğa adım atmanız için gereken temel bilgiler:</p>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>📋 Temel Gereksinimler</h4>
+                        <ul>
+                            <li>En az lise diploması</li>
+                            <li>18 yaş ve üzeri</li>
+                            <li>Sağlık raporu (Hava Sağlığı Sınıf 1)</li>
+                            <li>İyi İngilizce bilgisi</li>
+                            <li>Temiz sabıka kaydı</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🎓 Eğitim Seçenekleri</h4>
+                        <ul>
+                            <li>Sivil Havacılık Okulları</li>
+                            <li>Üniversite Havacılık Bölümleri</li>
+                            <li>Hava Kuvvetleri Akademisi</li>
+                            <li>Özel Uçuş Okulları</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>💰 Maliyet ve Süre</h4>
+                        <ul>
+                            <li>PPL (Özel Pilot): 150.000-250.000 TL</li>
+                            <li>CPL (Ticari Pilot): 500.000-800.000 TL</li>
+                            <li>ATPL (Havayolu Pilotu): 1-2 Milyon TL</li>
+                            <li>Süre: 2-4 yıl arası</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="egitim-sureci" class="section">
+            <div class="section-content">
+                <h2>📚 Eğitim Süreci ve Lisanslar</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>1. PPL - Private Pilot License (Özel Pilot Lisansı)</h3>
+                        <p><strong>Süre:</strong> 6-12 ay | <strong>Uçuş Saati:</strong> Minimum 45 saat</p>
+                        <p>Temel uçuş becerileri, meteoroloji, navigasyon ve havacılık düzenlemeleri öğrenilir. Kişisel amaçlarla uçuş yapabilirsiniz ancak ticari uçuş yapamazsınız.</p>
+                        <ul>
+                            <li>Temel uçuş manevralarını öğrenme</li>
+                            <li>Solo uçuşlar (tek başına)</li>
+                            <li>Çapraz ülke uçuşları</li>
+                            <li>Gece uçuşu eğitimi</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3>2. CPL - Commercial Pilot License (Ticari Pilot Lisansı)</h3>
+                        <p><strong>Süre:</strong> 12-18 ay | <strong>Uçuş Saati:</strong> Minimum 200 saat</p>
+                        <p>İleri seviye uçuş teknikleri, enstrüman uçuşu ve ticari operasyonlar öğrenilir.</p>
+                        <ul>
+                            <li>İleri uçuş manevralarını öğrenme</li>
+                            <li>Multi-engine (çok motorlu) uçuş</li>
+                            <li>Instrument Rating (IFR) eğitimi</li>
+                            <li>Kompleks hava şartlarında uçuş</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <h3>3. ATPL - Airline Transport Pilot License (Havayolu Pilot Lisansı)</h3>
+                        <p><strong>Süre:</strong> 2-3 yıl | <strong>Uçuş Saati:</strong> Minimum 1500 saat</p>
+                        <p>Büyük ticari uçakları kaptanlık yaparak uçurmak için gerekli lisans.</p>
+                        <ul>
+                            <li>Jet aircraft operations</li>
+                            <li>Crew Resource Management (CRM)</li>
+                            <li>Type Rating (uçak tipi eğitimi)</li>
+                            <li>Havayolu prosedürleri</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <h4>💡 Önemli Not:</h4>
+                    <p>Her lisans seviyesinde teorik ve pratik sınavlardan başarıyla geçmeniz gerekmektedir. Ayrıca düzenli sağlık kontrolleri yapılmalıdır.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="kokpit-panelleri" class="section">
+            <div class="section-content">
+                <h2>🎛️ Kokpit Panelleri ve Enstrümanlar</h2>
+                
+                <p style="text-align: center; font-size: 1.2em; color: #87ceeb; margin-bottom: 40px;">Bir uçağın kokpiti, pilotun uçuşu güvenli bir şekilde yönetmesi için gereken tüm bilgileri sağlayan karmaşık bir sistemdir. İşte ana kokpit enstrümanları:</p>
+                
+                <h3>⚙️ Temel Uçuş Enstrümanları (Six-Pack)</h3>
+                
+                <div class="cockpit-panel">
+                    <div class="instrument">
+                        <h4>🎯 Airspeed Indicator (Hız Göstergesi)</h4>
+                        <p>Uçağın havaya göre hızını knot (nautical mile/saat) cinsinden gösterir. Yeşil, sarı ve kırmızı renk kodları güvenli hız aralıklarını belirtir.</p>
+                    </div>
+                    
+                    <div class="instrument">
+                        <h4>📐 Attitude Indicator (Duruş Göstergesi)</h4>
+                        <p>Uçağın ufuk çizgisine göre eğimini (pitch) ve yatış açısını (roll) gösterir. Yapay ufuk olarak da bilinir.</p>
+                    </div>
+                    
+                    <div class="instrument">
+                        <h4>📊 Altimeter (İrtifa Ölçer)</h4>
+                        <p>Uçağın deniz seviyesinden yüksekliğini feet cinsinden gösterir. Barometrik basınca göre ayarlanır.</p>
+                    </div>
+                    
+                    <div class="instrument">
+                        <h4>🔄 Turn Coordinator (Dönüş Koordinatörü)</h4>
+                        <p>Uçağın dönüş hızını ve koordinasyonunu gösterir. Koordineli dönüşler için kullanılır.</p>
+                    </div>
+                    
+                    <div class="instrument">
+                        <h4>🧭 Heading Indicator (Yön Göstergesi)</h4>
+                        <p>Uçağın manyetik pusulaya göre yönünü derece cinsinden gösterir. Pusula ile düzenli olarak senkronize edilmelidir.</p>
+                    </div>
+                    
+                    <div class="instrument">
+                        <h4>📉 Vertical Speed Indicator (Dikey Hız Göstergesi)</h4>
+                        <p>Uçağın tırmanma veya alçalma hızını feet/dakika cinsinden gösterir.</p>
+                    </div>
+                </div>
+                
+                <h3>💻 Modern Kokpit Sistemleri</h3>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <h4>🖥️ Glass Cockpit (Dijital Kokpit)</h4>
+                        <p>Modern uçaklarda analog göstergelerin yerine LCD ekranlar kullanılır. Primary Flight Display (PFD) ve Multi-Function Display (MFD) ana bileşenlerdir.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h4>🗺️ GPS ve Navigasyon</h4>
+                
